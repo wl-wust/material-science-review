@@ -1,0 +1,7 @@
+ai-config.local.json
+.env
+.env.local
+node_modules/
+screenshots/
+.tmp*/
+*.log

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#18332f" />
+    <meta name="description" content="材料科学基础录音重点、关键词查书、记忆卡与刷题平台" />
+    <title>相图 · 材料科学基础复习</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#search" aria-label="材料科学基础复习首页">
+          <span class="brand-mark" aria-hidden="true">相</span>
+          <span>
+            <strong>相图</strong>
+            <small>材料科学基础 · 录音重点平台</small>
+          </span>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="主导航"></nav>
+        <button class="ghost-button backup-button" id="backup-button" type="button" title="导出学习记录">
+          导出记录
+        </button>
+      </header>
+
+      <main id="app" tabindex="-1"></main>
+      <div id="modal-root"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <button class="ai-assistant-fab" id="ai-assistant-toggle" type="button" aria-controls="ai-assistant-panel" aria-expanded="false">
+        <span>AI</span>
+        <strong>材基助手</strong>
+      </button>
+      <div class="ai-assistant-scrim" id="ai-assistant-scrim"></div>
+      <aside class="ai-assistant-panel" id="ai-assistant-panel" aria-label="材料科学基础 AI 学习助手" aria-hidden="true">
+        <header class="ai-assistant-head">
+          <div class="ai-assistant-brand">
+            <span>AI</span>
+            <div><strong>材基学习助手</strong><small id="ai-assistant-status">正在检查智能模式…</small></div>
+          </div>
+          <button id="ai-assistant-close" type="button" aria-label="关闭助手">×</button>
+        </header>
+        <div class="ai-quick-prompts" id="ai-quick-prompts"></div>
+        <div class="ai-message-list" id="ai-message-list" aria-live="polite"></div>
+        <form class="ai-composer" id="ai-composer">
+          <label class="sr-only" for="ai-input">向材基助手提问</label>
+          <textarea id="ai-input" rows="2" placeholder="例如：BCC 八面体间隙怎么推？" maxlength="300"></textarea>
+          <button type="submit" id="ai-send">发送</button>
+        </form>
+        <p class="ai-disclaimer">本地检索回答：优先依据已录入的教材 OCR、录音审计、考点与习题；OCR 和公式符号可能有误，最终以原书页为准。</p>
+      </aside>
+    </div>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/three.module.min.js",
+          "three/addons/": "./assets/vendor/three/addons/"
+        }
+      }
+    </script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

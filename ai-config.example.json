@@ -1,0 +1,8 @@
+{
+  "apiKey": "在这里填写 API 密钥，不要提交到版本库",
+  "baseUrl": "https://api.openai.com/v1",
+  "model": "gpt-4.1-mini",
+  "wireApi": "chat",
+  "temperature": 0.2,
+  "maxTokens": 1200
+}
