@@ -220,6 +220,41 @@ function pageDisplayLabel(pdfPage) {
   return `教材 p.${bookPageForPdfPage(pdfPage)}`;
 }
 
+function useBookPageImages() {
+  return (
+    location.hostname.endsWith(".github.io") ||
+    new URLSearchParams(location.search).has("page-images")
+  );
+}
+
+function bookPageImageUrl(pageNumber) {
+  return `./assets/book-pages/page-${String(pageNumber).padStart(3, "0")}.jpg`;
+}
+
+async function renderBookPageImage({ canvas, stage, pageNumber, zoom = 1, kind, token, loading }) {
+  const isCurrent = () =>
+    (kind === "preview" ? previewRenderToken : readerRenderToken) === token &&
+    document.body.contains(canvas);
+  loading.hidden = false;
+  const image = new Image();
+  image.decoding = "async";
+  image.src = bookPageImageUrl(clampPage(pageNumber));
+  await image.decode();
+  if (!isCurrent()) return;
+
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const context = canvas.getContext("2d", { alpha: false });
+  context.drawImage(image, 0, 0);
+  const horizontalPadding = window.innerWidth <= 680 ? 24 : 54;
+  const availableWidth = Math.max(260, stage.clientWidth - horizontalPadding);
+  const scale = (availableWidth / image.naturalWidth) * zoom;
+  canvas.style.width = `${Math.floor(image.naturalWidth * scale)}px`;
+  canvas.style.height = `${Math.floor(image.naturalHeight * scale)}px`;
+  canvas.dataset.rendered = "true";
+  loading.hidden = true;
+}
+
 async function renderPdfPage({ canvas, stage, pageNumber, zoom = 1, kind, token, loading }) {
   if (!canvas || !stage) return;
   cancelRenderTask(kind);
@@ -228,6 +263,14 @@ async function renderPdfPage({ canvas, stage, pageNumber, zoom = 1, kind, token,
     document.body.contains(canvas);
 
   try {
+    if (useBookPageImages()) {
+      try {
+        await renderBookPageImage({ canvas, stage, pageNumber, zoom, kind, token, loading });
+        return;
+      } catch {
+        // 页面图片缺失时继续回退 PDF.js。
+      }
+    }
     loading.hidden = false;
     const document = await ensureBookDocument();
     if (!isCurrent()) return;
@@ -1593,14 +1636,18 @@ async function renderReaderCanvas() {
   const loading = document.querySelector("#reader-book-loading");
   if (!stage || !canvas) return;
   try {
-    const document = await ensureBookDocument();
+    let totalPages = 378;
+    if (!useBookPageImages()) {
+      const document = await ensureBookDocument();
+      totalPages = document.numPages;
+    }
     if (token !== readerRenderToken) return;
-    pdfDocumentTotal = document.numPages;
+    pdfDocumentTotal = totalPages;
     const total = document.querySelector("#reader-total-pages");
     const input = document.querySelector("#reader-page-input");
-    if (total) total.textContent = String(document.numPages);
+    if (total) total.textContent = String(totalPages);
     if (input) {
-      input.max = String(document.numPages);
+      input.max = String(totalPages);
       input.value = String(readerView.page);
     }
   } catch {
