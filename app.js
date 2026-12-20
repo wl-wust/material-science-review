@@ -189,7 +189,7 @@ async function ensureBookDocument() {
         wasmUrl: new URL("./assets/vendor/pdfjs/wasm/", base).href,
         rangeChunkSize: 64 * 1024,
         disableAutoFetch: true,
-        disableStream: true,
+        disableStream: false,
         verbosity: 0
       })
       .promise.then((document) => {
