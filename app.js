@@ -1375,6 +1375,30 @@ function renderSearch() {
     </div>`;
 }
 
+function openFigureModal(source, caption, bookPage) {
+  modalRoot.innerHTML = `
+    <div class="figure-dialog" data-dialog-background>
+      <article class="figure-dialog-card" role="dialog" aria-modal="true" aria-labelledby="figure-dialog-title">
+        <header>
+          <div>
+            <p class="eyebrow">教材原始扫描截图</p>
+            <h2 id="figure-dialog-title">${escapeHtml(caption)}</h2>
+          </div>
+          <button class="icon-button" type="button" data-action="close-dialog" aria-label="关闭大图">×</button>
+        </header>
+        <div class="figure-dialog-image">
+          <img src="${source}" alt="${escapeHtml(caption)}" />
+        </div>
+        <footer>
+          <span>图片来自扫描教材，未重新绘制；可滚动查看完整原图。</span>
+          <a class="secondary-button" href="${sourceLinks.book}#page=${pdfPageForBookPage(bookPage)}" target="_blank" rel="noopener">打开教材 p.${bookPage}</a>
+        </footer>
+      </article>
+    </div>`;
+  document.body.style.overflow = "hidden";
+  modalRoot.querySelector("[data-action='close-dialog']").focus();
+}
+
 function openTopic(topicId) {
   const topic = topicById(topicId);
   if (!topic) return;
@@ -1859,7 +1883,10 @@ function renderConfirmedSyllabus() {
               <section class="confirmed-block diagram">
                 <h3>考点图解</h3>
                 <figure>
-                  <img src="${unit.diagram.src}" alt="${escapeHtml(unit.diagram.caption)}" loading="lazy" />
+                  <button class="book-figure-button" type="button" data-open-figure="${unit.diagram.src}" data-figure-caption="${escapeHtml(unit.diagram.caption)}" data-figure-page="${unit.bookPage}">
+                    <img src="${unit.diagram.src}" alt="${escapeHtml(unit.diagram.caption)}" loading="lazy" />
+                    <span>点击放大教材原图</span>
+                  </button>
                   <figcaption>${escapeHtml(unit.diagram.caption)}</figcaption>
                 </figure>
               </section>
@@ -1934,7 +1961,10 @@ function renderConfirmedSyllabus() {
                 <section class="supplement-diagram">
                   <h3>图解</h3>
                   <figure>
-                    <img src="${unit.diagram.src}" alt="${escapeHtml(unit.diagram.caption)}" loading="lazy" />
+                    <button class="book-figure-button" type="button" data-open-figure="${unit.diagram.src}" data-figure-caption="${escapeHtml(unit.diagram.caption)}" data-figure-page="${unit.bookPage}">
+                      <img src="${unit.diagram.src}" alt="${escapeHtml(unit.diagram.caption)}" loading="lazy" />
+                      <span>点击放大教材原图</span>
+                    </button>
                     <figcaption>${escapeHtml(unit.diagram.caption)}</figcaption>
                   </figure>
                 </section>
@@ -2977,6 +3007,16 @@ app.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) {
     location.hash = viewButton.dataset.view;
+    return;
+  }
+
+  const figureButton = event.target.closest("[data-open-figure]");
+  if (figureButton) {
+    openFigureModal(
+      figureButton.dataset.openFigure,
+      figureButton.dataset.figureCaption || "教材原图",
+      Number(figureButton.dataset.figurePage || 1)
+    );
     return;
   }
 

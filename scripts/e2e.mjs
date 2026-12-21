@@ -165,6 +165,14 @@ assert.ok(
     .locator("#confirmed-crystal .confirmed-block.diagram img")
     .evaluate((image) => image.complete && image.naturalWidth > 0)
 );
+const compactFigure = page.locator("#confirmed-crystal .confirmed-block.diagram [data-open-figure]");
+assert.ok((await compactFigure.boundingBox()).height <= 210);
+await compactFigure.click();
+await page.locator(".figure-dialog-card[role='dialog']").waitFor();
+assert.ok((await page.locator(".figure-dialog-image img").boundingBox()).height > 194);
+assert.match(await page.locator(".figure-dialog-card > footer a").getAttribute("href"), /#page=\d+$/);
+await page.keyboard.press("Escape");
+await page.locator(".figure-dialog").waitFor({ state: "detached" });
 await page.evaluate(() => window.scrollTo(0, 0));
 await page.screenshot({ path: "screenshots/confirmed-syllabus.png", fullPage: false });
 await page.locator("[data-syllabus-mode='audit']").click();

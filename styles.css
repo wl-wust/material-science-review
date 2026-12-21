@@ -921,6 +921,81 @@ h3 {
   box-shadow: 0 32px 90px rgba(0, 0, 0, 0.25);
 }
 
+.figure-dialog {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  padding: 20px;
+  background: rgba(12, 24, 21, 0.78);
+  backdrop-filter: blur(8px);
+  place-items: center;
+}
+
+.figure-dialog-card {
+  display: flex;
+  width: min(1160px, 100%);
+  max-height: calc(100vh - 40px);
+  flex-direction: column;
+  overflow: hidden;
+  background: #f8f5ee;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.35);
+}
+
+.figure-dialog-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 17px;
+  background: #fffdf8;
+  border-bottom: 1px solid #d9d1c4;
+}
+
+.figure-dialog-card > header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.figure-dialog-image {
+  min-height: 0;
+  padding: 13px;
+  overflow: auto;
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%) 0 0 / 18px 18px,
+    #263936;
+  text-align: center;
+}
+
+.figure-dialog-image img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.32);
+}
+
+.figure-dialog-card > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 15px;
+  color: var(--muted);
+  background: #fffdf8;
+  border-top: 1px solid #d9d1c4;
+  font-size: 9px;
+}
+
+.figure-dialog-card > footer a {
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
 .dialog-header {
   display: flex;
   align-items: start;
@@ -1916,12 +1991,49 @@ h3 {
   margin: 0;
 }
 
-.confirmed-block.diagram img {
-  display: block;
+.book-figure-button {
+  position: relative;
+  display: flex;
   width: 100%;
+  min-height: 130px;
+  max-height: 210px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%) 0 0 / 16px 16px,
+    #2c3835;
+  border: 1px solid #d2c9ba;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.book-figure-button img {
+  display: block;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  border: 1px solid #ddd5c7;
-  border-radius: 11px;
+  max-height: 194px;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.book-figure-button span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 7px;
+  color: #fff;
+  background: rgba(19, 35, 31, 0.86);
+  border-radius: 6px;
+  font-size: 8px;
+  pointer-events: none;
+}
+
+.book-figure-button:hover {
+  border-color: var(--copper);
 }
 
 .confirmed-block.diagram figcaption {
@@ -2141,11 +2253,8 @@ h3 {
   margin: 0;
 }
 
-.supplement-grid figure img {
-  display: block;
-  width: 100%;
-  border: 1px solid #ded6c8;
-  border-radius: 10px;
+.supplement-grid figure .book-figure-button {
+  max-height: 210px;
 }
 
 .supplement-grid figcaption {
@@ -4053,8 +4162,13 @@ h3 {
   }
 
   .confirmed-unit-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 11px;
+  }
+
+  .confirmed-unit-grid > *,
+  .formula-card {
+    min-width: 0;
   }
 
   .confirmed-block.formulas,
@@ -4064,7 +4178,7 @@ h3 {
   }
 
   .formula-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .supplement-course-head {
@@ -4077,13 +4191,23 @@ h3 {
   }
 
   .supplement-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .supplement-formulas,
   .supplement-diagram,
   .supplement-pitfalls {
     grid-column: auto;
+  }
+
+  .book-figure-button,
+  .supplement-grid figure .book-figure-button {
+    min-height: 118px;
+    max-height: 180px;
+  }
+
+  .book-figure-button img {
+    max-height: 168px;
   }
 
   .crystal-lab-head {
@@ -4110,6 +4234,38 @@ h3 {
   .topic-dialog {
     padding: 10px;
     place-items: end center;
+  }
+
+  .figure-dialog {
+    padding: 8px;
+  }
+
+  .figure-dialog-card {
+    max-height: calc(100vh - 16px);
+    border-radius: 15px;
+  }
+
+  .figure-dialog-card > header {
+    padding: 10px 12px;
+  }
+
+  .figure-dialog-card > header h2 {
+    font-size: 16px;
+  }
+
+  .figure-dialog-image {
+    padding: 6px;
+  }
+
+  .figure-dialog-card > footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 11px;
+  }
+
+  .figure-dialog-card > footer a {
+    text-align: center;
   }
 
   .dialog-card {
